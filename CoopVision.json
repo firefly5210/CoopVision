@@ -1,0 +1,12 @@
+{
+  "id": "CoopVision",
+  "name": "CoopVision 联机队友透视",
+  "author": "firefly in the moonlight",
+  "description": "联机合作全场景信息共享：实时查看队友战斗手牌/抽弃消耗堆/悬停瞄准牌、战后选牌三选一、商店货架、营火/先古遗物/事件/宝箱选择；支持暂停菜单一键显隐与手机触屏交互、可拖拽自由缩放横条面板、卡面立绘与遗物/营火真实图标（全面兼容卡面美化 Mod，F10 显隐 + 左栏头像悬停速览，纯客户端 0 Harmony 零干扰）。",
+  "version": "1.3.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "min_game_version": "0.114.0",
+  "affects_gameplay": false
+}

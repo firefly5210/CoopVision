@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>CoopVision</AssemblyName>
+    <RootNamespace>CoopVision</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>portable</DebugType>
+    <Sts2Root>D:\steam\steamapps\common\Slay the Spire 2</Sts2Root>
+    <Sts2DataDir>$(Sts2Root)\data_sts2_windows_x86_64</Sts2DataDir>
+    <DeployModDir>$(Sts2Root)\mods\CoopVision</DeployModDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployToGameMods" AfterTargets="Build" Condition="Exists('$(Sts2Root)')">
+    <MakeDir Directories="$(DeployModDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DeployModDir)" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(ProjectDir)CoopVision.json" DestinationFolder="$(DeployModDir)" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(ProjectDir)config.json" DestinationFolder="$(DeployModDir)" Condition="!Exists('$(DeployModDir)\config.json')" />
+  </Target>
+</Project>

@@ -1,0 +1,15 @@
+{
+  "ToggleHotkey": "F10",
+  "PanelVisible": true,
+  "PanelCollapsed": false,
+  "EnableHoverPeek": true,
+  "AutoSwitchTabByScene": true,
+  "IncludeLocalPlayerForDebug": false,
+  "PanelOpacity": 0.92,
+  "PanelX": -1,
+  "PanelY": 78,
+  "PanelWidth": 1100,
+  "PanelHeight": 176,
+  "CardViewMode": "grid",
+  "LayoutVersion": 2
+}
